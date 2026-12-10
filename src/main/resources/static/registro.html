@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Zentryx - Registro de visitantes</title>
+</head>
+<!-- Contenido del formulario de registro de visitantes. -->
+<body>
+<!-- Encabezado principal del sistema Zentryx -->
+    <h1>ZENTRYX</h1>
+    <!-- Título del módulo de registro de visitantes -->
+    <h2>Registro de visitantes</h2>
+<!-- Formulario que envía los datos al controlador para guardarlos. -->
+    <form action="/registrar" method="post">
+<!-- Campo para ingresar el nombre del visitante. -->
+        <label>Nombre del visitante:</label><br>
+        <input type="text" name="nombre" required>
+        <br><br>
+<!-- Campo para ingresar el documento de identidad. -->
+        <label>Documento:</label><br>
+        <input type="text" name="documento" required>
+        <br><br>
+<!-- Campo opcional para registrar la placa del vehículo. -->
+        <label>Placa del vehículo:</label><br>
+        <input type="text" name="placa">
+        <br><br>
+<!-- Botón para enviar y guardar el registro. -->
+        <button type="submit">Registrar visitante</button>
+
+    </form>
+
+    <br>
+    <!-- Enlace para regresar a la página principal. -->
+    <a href="/index.html">Volver al inicio</a>
+
+</body>
+</html>
