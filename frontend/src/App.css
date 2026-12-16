@@ -1,0 +1,385 @@
+/* Hoja de estilos principal del sistema Zentryx */
+:root {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #26364a;
+  background: #f2f4f8;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.aplicacion {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* PANEL LATERAL */
+
+.menu-lateral {
+  width: 220px;
+  min-width: 220px;
+  min-height: 100vh;
+  background: #19385f;
+  color: white;
+  padding: 25px 15px;
+  text-align: center;
+}
+/* Estilos de identidad visual y logotipo de Zentryx */
+.marca-zentryx {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.logo-zentryx {
+  width: 55px;
+  height: 55px;
+  margin: 0 auto 10px;
+  border: 2px solid white;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.logo-zentryx span {
+  font-size: 27px;
+  font-weight: bold;
+  color: white;
+}
+/* Formato del nombre y descripción del panel lateral */
+.menu-lateral h1 {
+  font-size: 27px;
+  margin: 8px 0;
+  color: white;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.menu-lateral p {
+  font-size: 12px;
+  color: #e4edff;
+  line-height: 1.4;
+  margin: 0 auto;
+  max-width: 180px;
+}
+/* Organización vertical de las opciones del menú */
+.menu-lateral nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.menu-lateral nav a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  text-align: left;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 13px;
+  transition: 0.2s ease;
+}
+/* Efectos visuales de los enlaces al seleccionarlos o pasar el cursor */
+.menu-lateral nav a:hover,
+.menu-lateral nav a.activo {
+  background: white;
+  color: #1261e8;
+  border-color: white;
+  font-weight: 600;
+}
+/* Estilos de los títulos que separan los grupos del menú */
+.grupo-menu {
+  color: #b9d5ff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-align: left;
+  margin: 13px 8px 3px;
+}
+
+/* CONTENIDO PRINCIPAL */
+
+.contenido {
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  padding: 32px 40px;
+  background: #f2f4f8;
+}
+/* Distribución y presentación del encabezado principal */
+.encabezado {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto 28px;
+}
+
+.encabezado h2 {
+  color: #203b70;
+  font-size: 25px;
+  margin: 0 0 5px;
+}
+
+.encabezado p {
+  color: #69788c;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* DASHBOARD */
+
+.dashboard {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.dashboard > h3 {
+  color: #203b70;
+  font-size: 19px;
+  margin: 0 0 20px;
+}
+/* Distribución de las tarjetas de indicadores del panel principal */
+.tarjetas-dashboard {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+/* Apariencia general de cada tarjeta del Dashboard */
+.tarjeta {
+  padding: 22px;
+  border-radius: 9px;
+  min-height: 165px;
+  box-shadow: 0 2px 9px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+/* Formato de los títulos y valores de las tarjetas */
+.tarjeta h4 {
+  font-size: 15px;
+  margin: 8px 0;
+}
+
+.tarjeta p {
+  font-size: 30px;
+  font-weight: 700;
+  margin: 8px 0;
+}
+
+.tarjeta span {
+  font-size: 12px;
+}
+
+.icono-tarjeta {
+  font-size: 25px;
+}
+/* Colores de identificación de las tarjetas del Dashboard */
+.tarjeta-azul {
+  background: #dceaff;
+  color: #2458a6;
+}
+
+.tarjeta-verde {
+  background: #d9f0e2;
+  color: #24744a;
+}
+
+.tarjeta-amarilla {
+  background: #fff0c9;
+  color: #966b12;
+}
+
+.tarjeta-turquesa {
+  background: #d9f2f5;
+  color: #167586;
+}
+/* Estilos del panel de movimientos recientes */
+.actividad-reciente {
+  margin-top: 25px;
+  padding: 24px;
+  background: white;
+  border: 1px solid #e5e9f0;
+  border-radius: 8px;
+  box-shadow: 0 2px 9px rgba(0, 0, 0, 0.05);
+}
+
+.actividad-reciente h3 {
+  color: #203b70;
+  font-size: 17px;
+  margin: 0 0 12px;
+}
+
+.actividad-reciente p {
+  color: #69788c;
+  font-size: 14px;
+}
+
+/* FORMULARIO */
+
+.formulario {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 8px;
+  padding: 25px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+  border: 1px solid #e5e9f0;
+}
+
+.formulario h3 {
+  background: #1261e8;
+  color: white;
+  font-size: 17px;
+  font-weight: 600;
+  padding: 12px 15px;
+  border-radius: 4px;
+  margin: 0 0 22px;
+}
+
+.formulario form {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 12px 18px;
+  align-items: center;
+}
+
+.formulario label {
+  font-size: 13px;
+  font-weight: 600;
+  text-align: right;
+  color: #34445a;
+}
+
+.formulario input,
+.formulario select {
+  width: 100%;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid #d5dce6;
+  border-radius: 5px;
+  background: white;
+  color: #26364a;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.formulario input:focus,
+.formulario select:focus {
+  outline: none;
+  border-color: #1261e8;
+  box-shadow: 0 0 0 2px rgba(18, 97, 232, 0.12);
+}
+
+.formulario button {
+  grid-column: 1 / -1;
+  padding: 12px;
+  background: #21618f;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.formulario button:hover {
+  background: #174d75;
+}
+/* Mensajes de confirmación del formulario */
+.mensaje {
+  margin-top: 18px;
+  padding: 12px;
+  background: #e2f4e9;
+  color: #176b39;
+  border-radius: 5px;
+  text-align: center;
+}
+
+/* MÓDULOS PROVISIONALES */
+
+.modulo-pendiente {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: white;
+  padding: 28px;
+  border-radius: 8px;
+  border: 1px solid #e5e9f0;
+  box-shadow: 0 2px 9px rgba(0, 0, 0, 0.05);
+}
+
+.modulo-pendiente h3 {
+  color: #203b70;
+  margin-top: 0;
+}
+
+.modulo-pendiente p {
+  color: #69788c;
+  font-size: 14px;
+}
+
+/* PANTALLAS MEDIANAS */
+
+@media (max-width: 1050px) {
+  .tarjetas-dashboard {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* CELULARES */
+
+@media (max-width: 700px) {
+  .aplicacion {
+    flex-direction: column;
+  }
+
+  .menu-lateral {
+    width: 100%;
+    min-width: 0;
+    min-height: auto;
+  }
+
+  .menu-lateral nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .menu-lateral nav a {
+    flex: 1 1 130px;
+  }
+
+  .contenido {
+    padding: 20px 15px;
+  }
+
+  .tarjetas-dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .formulario form {
+    grid-template-columns: 1fr;
+  }
+
+  .formulario label {
+    text-align: left;
+  }
+}

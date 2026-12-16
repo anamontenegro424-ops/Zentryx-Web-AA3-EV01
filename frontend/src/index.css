@@ -1,0 +1,229 @@
+:root {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #26364a;
+  background: #f2f4f8;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.aplicacion {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Panel lateral de ZENTRYX */
+.menu-lateral {
+  width: 230px;
+  min-width: 230px;
+  background: #1261e8;
+  color: white;
+  padding: 25px 15px;
+  text-align: center;
+}
+
+.menu-lateral h1 {
+  font-size: 27px;
+  margin: 12px 0 2px;
+  color: white;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.menu-lateral p {
+  font-size: 13px;
+  margin-bottom: 35px;
+  color: #e4edff;
+}
+
+.menu-lateral nav {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.menu-lateral nav a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  text-align: left;
+  padding: 11px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 5px;
+  font-size: 14px;
+  transition: background 0.2s ease;
+}
+
+.menu-lateral nav a:hover,
+.menu-lateral nav a.activo {
+  background: #ffffff;
+  color: #1261e8;
+  font-weight: 600;
+}
+
+/* Área principal */
+.contenido {
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  padding: 35px 40px;
+  background: #f2f4f8;
+}
+
+.contenido header {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto 25px;
+  text-align: left;
+}
+
+.contenido header {
+  width: 100%;
+  max-width: 1150px;
+  text-align: left;
+  margin-bottom: 25px;
+}
+
+.contenido header {
+  text-align: left;
+  margin-bottom: 22px;
+}
+
+.contenido header h2 {
+  font-size: 25px;
+  color: #203b70;
+  margin: 0 0 5px;
+}
+
+.contenido header p {
+  color: #69788c;
+  font-size: 14px;
+}
+
+/* Tarjeta del formulario */
+.formulario {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 8px;
+  padding: 28px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+  border: 1px solid #e5e9f0;
+}
+.formulario h3 {
+  background: #1261e8;
+  color: white;
+  font-size: 17px;
+  font-weight: 600;
+  text-align: left;
+  padding: 12px 15px;
+  border-radius: 4px;
+  margin: 0 0 22px;
+}
+
+.formulario form {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 12px 18px;
+  align-items: center;
+}
+
+.formulario label {
+  font-size: 13px;
+  font-weight: 600;
+  text-align: right;
+  color: #34445a;
+}
+
+.formulario input,
+.formulario select {
+  width: 100%;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid #d5dce6;
+  border-radius: 5px;
+  background: white;
+  color: #26364a;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.formulario input:focus,
+.formulario select:focus {
+  outline: none;
+  border-color: #1261e8;
+  box-shadow: 0 0 0 2px rgba(18, 97, 232, 0.12);
+}
+
+.formulario button {
+  grid-column: 1 / -1;
+  padding: 12px;
+  background: #1261e8;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.formulario button:hover {
+  background: #0d4fc2;
+}
+
+.mensaje {
+  margin-top: 18px;
+  padding: 12px;
+  background: #e2f4e9;
+  color: #176b39;
+  border-radius: 5px;
+  text-align: center;
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 700px) {
+  .aplicacion {
+    flex-direction: column;
+  }
+
+  .menu-lateral {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .menu-lateral nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .contenido {
+    padding: 18px;
+  }
+
+  .formulario form {
+    grid-template-columns: 1fr;
+  }
+
+  .formulario label {
+    text-align: left;
+  }
+}
