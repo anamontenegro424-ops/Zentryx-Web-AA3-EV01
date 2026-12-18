@@ -1,0 +1,293 @@
+{
+  "info": {
+    "_postman_id": "7aaad08b-4a39-4c8b-979c-f0316d6462e4",
+    "name": "AA5-EV02 - Pruebas API ZENTRYX",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60922304",
+    "_collection_link": "https://go.postman.co/collection/60922304-7aaad08b-4a39-4c8b-979c-f0316d6462e4?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "01 - Registro exitoso",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Verifica que el registro devuelva HTTP 200.",
+              "pm.test(\"Registro exitoso devuelve HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Verifica el mensaje de confirmación.",
+              "pm.test(\"Usuario registrado correctamente\", function () {",
+              "    const respuesta = pm.response.json();",
+              "    pm.expect(respuesta.mensaje).to.eql(\"Usuario registrado correctamente.\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nombre\": \"Ana\",\r\n  \"apellido\": \"Prueba\",\r\n  \"documento\": \"AA5POSTMAN003\",\r\n  \"correo\": \"ana.postman.ev02.003@example.com\",\r\n  \"contrasena\": \"PruebaSegura123!\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/auth/registro",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "auth",
+            "registro"
+          ]
+        },
+        "description": "Prueba de registro de un usuario nuevo. Resultado esperado: 200 OK."
+      },
+      "response": []
+    },
+    {
+      "name": "02 - Login exitoso",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Verifica que el inicio de sesión sea exitoso.",
+              "pm.test(\"Inicio de sesión devuelve HTTP 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// Verifica el mensaje de autenticación.",
+              "pm.test(\"Autenticación satisfactoria\", function () {",
+              "    const respuesta = pm.response.json();",
+              "    pm.expect(respuesta.mensaje).to.eql(\"Autenticación satisfactoria.\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"correo\": \"ana.postman.ev02@example.com\",\r\n  \"contrasena\": \"PruebaSegura123!\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        },
+        "description": "Prueba de inicio de sesión con correo y contraseña correctos. Resultado esperado: 200 OK."
+      },
+      "response": []
+    },
+    {
+      "name": "03 - Login contraseña incorrecta",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Verifica que una contraseña incorrecta sea rechazada.",
+              "pm.test(\"Rechaza la contraseña incorrecta\", function () {",
+              "    pm.response.to.have.status(401);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"correo\": \"ana.postman.ev02@example.com\",\r\n  \"contrasena\": \"ClaveIncorrecta123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        },
+        "description": "Prueba de autenticación con contraseña incorrecta. Resultado esperado: 401 Unauthorized."
+      },
+      "response": []
+    },
+    {
+      "name": "04 - Correo inexistente",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Verifica que un correo inexistente sea rechazado.",
+              "pm.test(\"Rechaza el correo no registrado\", function () {",
+              "    pm.response.to.have.status(401);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"correo\": \"desconocido@example.com\",\r\n  \"contrasena\": \"CualquierClave123!\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        },
+        "description": "Prueba de inicio de sesión utilizando un correo no registrado. Resultado esperado: 401 Unauthorized."
+      },
+      "response": []
+    },
+    {
+      "name": "05 - Registro duplicado",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Rechaza el correo duplicado\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nombre\": \"Ana\",\r\n  \"apellido\": \"Prueba\",\r\n  \"documento\": \"AA5POSTMAN001\",\r\n  \"correo\": \"ana.postman.ev02@example.com\",\r\n  \"contrasena\": \"PruebaSegura123!\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/auth/registro",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "auth",
+            "registro"
+          ]
+        },
+        "description": "Prueba de registro con correo existente. Resultado esperado: 400 Bad Request."
+      },
+      "response": []
+    },
+    {
+      "name": "06 - Campos obligatorios",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Comprueba que la API rechace los datos incompletos.",
+              "pm.test(\"Rechaza el registro con campos obligatorios vacíos\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nombre\": \"\",\r\n  \"apellido\": \"Prueba\",\r\n  \"documento\": \"AA5POSTMAN002\",\r\n  \"correo\": \"ana.campos.ev02@example.com\",\r\n  \"contrasena\": \"PruebaSegura123!\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/auth/registro",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "auth",
+            "registro"
+          ]
+        },
+        "description": "Prueba de registro con el nombre vacío. Resultado esperado: 400 Bad Request."
+      },
+      "response": []
+    }
+  ]
+}

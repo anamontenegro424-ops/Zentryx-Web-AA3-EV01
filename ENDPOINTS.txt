@@ -1,0 +1,28 @@
+ZENTRYX - SERVICIOS WEB
+Evidencia GA7-220501096-AA5-EV02
+
+BASE URL:
+http://localhost:8080
+
+1. REGISTRO DE USUARIOS
+Método: POST
+Endpoint: /api/auth/registro
+URL completa:
+http://localhost:8080/api/auth/registro
+
+2. INICIO DE SESIÓN
+Método: POST
+Endpoint: /api/auth/login
+URL completa:
+http://localhost:8080/api/auth/login
+
+FORMATO:
+Body: raw - JSON
+
+RESPUESTAS PROBADAS:
+200 OK - Operación exitosa.
+400 Bad Request - Datos incompletos o registro duplicado.
+401 Unauthorized - Credenciales incorrectas.
+
+HERRAMIENTA DE PRUEBAS:
+Postman
