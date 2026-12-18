@@ -1,0 +1,93 @@
+{
+  "info": {
+    "_postman_id": "d891af1e-29b6-4c1b-9f09-5efeb035f7a1",
+    "name": "AA5-EV03 - Servicios API ZENTRYX",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60922304",
+    "_collection_link": "https://go.postman.co/collection/60922304-d891af1e-29b6-4c1b-9f09-5efeb035f7a1?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "01 - Registrar visitante",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nombre\": \"Visitante Prueba API\",\r\n  \"documento\": \"999888777\",\r\n  \"tipoDocumento\": \"CC\",\r\n  \"placa\": null\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/visitantes",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "visitantes"
+          ]
+        },
+        "description": "Registra un nuevo visitante en el sistema ZENTRYX mediante una solicitud HTTP POST. Recibe los datos del visitante en formato JSON, valida los campos obligatorios y verifica que el documento no esté duplicado.\r\n\r\nEndpoint: POST /api/visitantes\r\n\r\nRespuesta exitosa: 201 Created – Visitante registrado correctamente.\r\n\r\nRespuesta por datos incompletos: 400 Bad Request.\r\n\r\nRespuesta por documento duplicado: 409 Conflict."
+      },
+      "response": []
+    },
+    {
+      "name": "02 - Consultar todos los visitantes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "localhost:8080/api/visitantes",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "visitantes"
+          ]
+        },
+        "description": "Consulta y devuelve el listado completo de visitantes registrados en la base de datos ZENTRYX.\r\n\r\nMétodo: GET\r\n\r\nEndpoint: /api/visitantes\r\n\r\nRespuesta exitosa: 200 OK. Devuelve los visitantes en formato JSON.\r\n\r\nParámetros: No requiere parámetros ni cuerpo de solicitud."
+      },
+      "response": []
+    },
+    {
+      "name": "03 - Buscar visitante por documento",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/visitantes/buscar?tipoDocumento=SIN_DEFINIR&documento=52813562",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "visitantes",
+            "buscar"
+          ],
+          "query": [
+            {
+              "key": "tipoDocumento",
+              "value": "SIN_DEFINIR"
+            },
+            {
+              "key": "documento",
+              "value": "52813562"
+            }
+          ]
+        },
+        "description": "Busca un visitante registrado en ZENTRYX mediante su tipo y número de documento.\r\n\r\nMétodo: GET\r\nEndpoint: /api/visitantes/buscar\r\nParámetros: tipoDocumento y documento.\r\nRespuesta exitosa: 200 OK.\r\nSi no encuentra el visitante: 404 Not Found."
+      },
+      "response": []
+    }
+  ]
+}

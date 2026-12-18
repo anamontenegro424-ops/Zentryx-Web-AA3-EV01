@@ -1,36 +1,80 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
+    <!-- Configuración de caracteres para mostrar correctamente los textos. -->
     <meta charset="UTF-8">
+
+    <!-- Título que aparece en la pestaña del navegador. -->
     <title>Zentryx - Registro de visitantes</title>
 </head>
-<!-- Contenido del formulario de registro de visitantes. -->
+
 <body>
-<!-- Encabezado principal del sistema Zentryx -->
+
+    <!-- Encabezado principal del sistema Zentryx. -->
     <h1>ZENTRYX</h1>
-    <!-- Título del módulo de registro de visitantes -->
+
+    <!-- Título del módulo de registro de visitantes. -->
     <h2>Registro de visitantes</h2>
-<!-- Formulario que envía los datos al controlador para guardarlos. -->
+
+    <!-- Formulario que envía los datos al controlador para guardarlos. -->
     <form action="/registrar" method="post">
-<!-- Campo para ingresar el nombre del visitante. -->
+
+        <!-- Campo para ingresar el nombre del visitante. -->
         <label>Nombre del visitante:</label><br>
         <input type="text" name="nombre" required>
         <br><br>
-<!-- Campo para ingresar el documento de identidad. -->
-        <label>Documento:</label><br>
+
+        <!-- Campo para seleccionar el tipo de documento del visitante. -->
+        <label>Tipo de documento:</label><br>
+        <select name="tipoDocumento" required>
+            <option value="">Seleccione</option>
+            <option value="CC">Cédula de ciudadanía</option>
+            <option value="CE">Cédula de extranjería</option>
+            <option value="TI">Tarjeta de identidad</option>
+            <option value="PAS">Pasaporte</option>
+            <option value="PPT">Permiso por Protección Temporal</option>
+            <option value="OTRO">Otro</option>
+        </select>
+        <br><br>
+
+        <!-- Campo para ingresar el número del documento. -->
+        <label>Número de documento:</label><br>
         <input type="text" name="documento" required>
         <br><br>
-<!-- Campo opcional para registrar la placa del vehículo. -->
+
+        <!-- Campo opcional para registrar la placa del vehículo. -->
         <label>Placa del vehículo:</label><br>
         <input type="text" name="placa">
         <br><br>
-<!-- Botón para enviar y guardar el registro. -->
+
+        <!-- Campo para seleccionar el tipo de vehículo. -->
+        <label>Tipo de vehículo:</label><br>
+        <select name="tipo">
+            <option value="">Seleccione</option>
+            <option value="Automóvil">Automóvil</option>
+            <option value="Motocicleta">Motocicleta</option>
+            <option value="Camioneta">Camioneta</option>
+            <option value="Camión">Camión</option>
+            <option value="Buseta">Buseta</option>
+            <option value="Bicicleta">Bicicleta</option>
+            <option value="Otro">Otro</option>
+        </select>
+        <br><br>
+
+        <!-- Campo para ingresar la marca del vehículo. -->
+        <label>Marca:</label><br>
+        <input type="text" name="marca">
+        <br><br>
+
+        <!-- Botón para enviar y guardar la información del visitante. -->
         <button type="submit">Registrar visitante</button>
 
     </form>
 
     <br>
-    <!-- Enlace para regresar a la página principal. -->
+
+    <!-- Enlace para regresar a la página principal del sistema. -->
     <a href="/index.html">Volver al inicio</a>
 
 </body>

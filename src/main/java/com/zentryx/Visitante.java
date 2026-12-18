@@ -16,16 +16,20 @@ private Long id;
 // Datos personales y de identificación del visitante.
     private String nombre;
     private String documento;
+    @Column(name = "tipo_documento")
+private String tipoDocumento;
     // Placa del vehículo asociado al visitante.
     private String placa;
 // Constructor vacío requerido por JPA.
     public Visitante() {
     }
 // Constructor para inicializar los datos del visitante.
-    public Visitante(String nombre, String documento, String placa) {
-        this.nombre = nombre;
-        this.documento = documento;
-        this.placa = placa;
+   public Visitante(String nombre, String documento,
+                 String tipoDocumento, String placa) {
+    this.nombre = nombre;
+    this.documento = documento;
+    this.tipoDocumento = tipoDocumento;
+    this.placa = placa;
     }
 // Métodos para consultar y modificar los datos del visitante.
     public Long getId() {
@@ -39,7 +43,13 @@ private Long id;
     public String getDocumento() {
         return documento;
     }
+public String getTipoDocumento() {
+    return tipoDocumento;
+}
 
+public void setTipoDocumento(String tipoDocumento) {
+    this.tipoDocumento = tipoDocumento;
+}
     public String getPlaca() {
         return placa;
     }
